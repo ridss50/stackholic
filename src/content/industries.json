@@ -1,0 +1,18 @@
+[
+  { "name": "Ecommerce", "icon": "shopping-cart" },
+  { "name": "Healthcare", "icon": "activity" },
+  { "name": "Real Estate", "icon": "house" },
+  { "name": "AI Software", "icon": "cpu" },
+  { "name": "Oil & Gas", "icon": "droplet" },
+  { "name": "Manufacturing", "icon": "factory" },
+  { "name": "Travel & Hospitality", "icon": "plane" },
+  { "name": "Insurance", "icon": "shield-check" },
+  { "name": "Security", "icon": "lock" },
+  { "name": "Finance", "icon": "dollar" },
+  { "name": "Education", "icon": "graduation-cap" },
+  { "name": "Logistics", "icon": "truck" },
+  { "name": "Sports", "icon": "trophy" },
+  { "name": "Food", "icon": "utensils" },
+  { "name": "Agritech", "icon": "leaf" },
+  { "name": "Generative AI", "icon": "sparkles" }
+]

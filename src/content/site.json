@@ -1,0 +1,41 @@
+{
+  "name": "Stackholic",
+  "legalName": "Stackholic Infotech",
+  "shortDescription": "B2B SaaS development company building secure, scalable SaaS platforms, custom software, web & mobile apps, cloud, DevOps and AI/ML solutions.",
+  "footerBlurb": "A software engineering company building secure, reliable B2B SaaS platforms and software that help businesses grow.",
+  "foundingDate": "2018",
+  "copyrightYear": 2026,
+  "contentLastUpdated": "2026-06-06",
+  "phone": {
+    "display": "+91 63591 63165",
+    "tel": "+916359163165",
+    "schema": "+91-63591-63165"
+  },
+  "email": {
+    "info": "info@stackholic.com",
+    "hr": "hr@stackholic.com"
+  },
+  "careers": {
+    "applicationRoutingEmail": "hr.ridham50@gmail.com"
+  },
+  "address": {
+    "street": "308, SNS Business Park, University Road, Piplod",
+    "city": "Surat",
+    "region": "Gujarat",
+    "postalCode": "395007",
+    "country": "India",
+    "countryCode": "IN",
+    "full": "308, SNS Business Park, University Road, Piplod, Surat, Gujarat 395007, India"
+  },
+  "hours": {
+    "days": "Monday – Friday",
+    "time": "9:30 AM – 6:30 PM IST"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/stackholic_infotech/",
+    "linkedin": "https://www.linkedin.com/company/stackholic-infotech/",
+    "whatsapp": "https://api.whatsapp.com/send/?phone=%2B916359163165",
+    "clutch": "https://clutch.co/profile/stackholic-infotech"
+  },
+  "footerBadges": ["B2B SaaS Development", "Web & Mobile Apps", "Cloud & DevOps", "AI / ML"]
+}
