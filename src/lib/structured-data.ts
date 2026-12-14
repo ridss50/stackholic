@@ -1,4 +1,15 @@
-import type { BreadcrumbList, ContactPage, Organization, PostalAddress, WebSite, WithContext } from "schema-dts";
+import type {
+  AboutPage,
+  BlogPosting,
+  BreadcrumbList,
+  ContactPage,
+  FAQPage,
+  Organization,
+  PostalAddress,
+  Service,
+  WebSite,
+  WithContext,
+} from "schema-dts";
 import site from "@/content/site.json";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -57,6 +68,63 @@ export function contactPageSchema(): WithContext<ContactPage> {
     url: absoluteUrl("/contact"),
     description: "Contact Stackholic for software, web and mobile app development services.",
     mainEntity: organization,
+  };
+}
+
+export function faqPageSchema(faqs: { question: string; answer: string }[]): WithContext<FAQPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}
+
+export function serviceSchema(input: { name: string; description: string; path: string }): WithContext<Service> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    serviceType: input.name,
+    areaServed: "Worldwide",
+    provider: { "@id": absoluteUrl("/#organization") },
+  };
+}
+
+export function aboutPageSchema(): WithContext<AboutPage> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `About ${site.name}`,
+    url: absoluteUrl("/about"),
+    mainEntity: organization,
+  };
+}
+
+export function blogPostingSchema(post: {
+  title: string;
+  description: string;
+  path: string;
+  date: string;
+  author: string;
+}): WithContext<BlogPosting> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    url: absoluteUrl(post.path),
+    mainEntityOfPage: absoluteUrl(post.path),
+    datePublished: post.date,
+    dateModified: post.date,
+    author: { "@type": "Organization", name: post.author, url: absoluteUrl("/") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+    image: absoluteUrl("/opengraph-image"),
   };
 }
 

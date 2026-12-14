@@ -1,0 +1,37 @@
+Multi-tenancy is what lets one SaaS application serve many customer companies. How you separate each tenant's data affects security, cost, performance and how hard the product is to change later. There are three common models.
+
+## 1. Shared database, shared schema
+
+All tenants live in the same tables, and every row carries a `tenant_id`.
+
+- **Pros:** cheapest to run, simplest to deploy and migrate, easy cross-tenant analytics.
+- **Cons:** one missing `tenant_id` filter can leak data, so isolation must be enforced consistently — ideally at the database level with row-level security.
+- **Good for:** most early-stage B2B SaaS products.
+
+## 2. Shared database, schema per tenant
+
+Each tenant gets its own schema inside one database.
+
+- **Pros:** stronger logical isolation, per-tenant customisation is easier.
+- **Cons:** migrations must run across every schema, and the number of schemas can become hard to manage.
+- **Good for:** products with a moderate number of larger customers.
+
+## 3. Database per tenant
+
+Each tenant has a fully separate database.
+
+- **Pros:** strongest isolation, per-tenant backup and restore, easier to meet strict data-residency requirements.
+- **Cons:** highest infrastructure and operational cost; fleet-wide changes need good automation.
+- **Good for:** enterprise customers with contractual isolation or residency needs.
+
+## Mixing models
+
+Many products start with a shared schema and move their largest or most regulated customers to dedicated databases later. If you plan for that from the start — with a clear tenant-resolution layer in your code — the move is much less painful.
+
+## Questions to answer first
+
+- How sensitive is the data, and what do your customers' contracts require?
+- How many tenants do you expect in year one, and how large will the biggest be?
+- Do any customers need their data stored in a specific region?
+
+Need help choosing? [Talk to our SaaS team](/contact).

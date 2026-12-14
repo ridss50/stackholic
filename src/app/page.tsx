@@ -9,6 +9,9 @@ import { Process } from "@/components/sections/process";
 import { Industries } from "@/components/sections/industries";
 import { Testimonials } from "@/components/sections/testimonials";
 import { CtaBand } from "@/components/sections/cta-band";
+import { TechMarquee } from "@/components/sections/tech-marquee";
+import { FaqSection } from "@/components/shared/faq-section";
+import faqs from "@/content/faqs.json";
 
 export const metadata = buildMetadata({
   title: "Stackholic — B2B SaaS Development Company | Custom Software, Web & Mobile Apps",
@@ -44,11 +47,16 @@ export default function HomePage() {
       <JsonLd data={websiteSchema()} />
       <Hero />
       <Commitments />
+      <TechMarquee />
       <Services />
       <WhyUs />
       <Process />
       <Industries />
       <Testimonials />
+      <FaqSection
+        faqs={faqs}
+        description="Quick answers about working with Stackholic. Can't find what you need? Get in touch."
+      />
       <CtaBand />
     </>
   );

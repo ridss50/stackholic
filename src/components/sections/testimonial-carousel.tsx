@@ -117,21 +117,26 @@ export function TestimonialCarousel({ items }: { items: Testimonial[] }) {
         <CarouselButton label="Previous testimonial" onClick={() => goTo(index - 1)}>
           <ArrowLeft />
         </CarouselButton>
-        <div className="flex items-center gap-[9px] px-1.5">
+        <div className="flex items-center">
           {items.map((item, i) => (
+            // 24px hit area around a small visual dot (WCAG target size).
             <button
               key={item.name}
               type="button"
               aria-label={`Go to testimonial ${i + 1}`}
               aria-current={i === index ? "true" : undefined}
               onClick={() => goTo(i)}
-              className={cn(
-                "h-[9px] rounded-full transition-all duration-300",
-                i === index
-                  ? "w-[30px] bg-brand shadow-[0_0_0_4px_rgba(0,108,240,0.15)]"
-                  : "w-[9px] bg-[#cfd7e6] hover:bg-[#9aaecd]",
-              )}
-            />
+              className="group/dot grid h-6 min-w-6 place-items-center px-0.5"
+            >
+              <span
+                className={cn(
+                  "block h-[9px] rounded-full transition-all duration-300",
+                  i === index
+                    ? "w-[30px] bg-brand shadow-[0_0_0_4px_rgba(0,108,240,0.15)]"
+                    : "w-[9px] bg-[#cfd7e6] group-hover/dot:bg-[#9aaecd]",
+                )}
+              />
+            </button>
           ))}
         </div>
         <CarouselButton label="Next testimonial" onClick={() => goTo(index + 1)}>

@@ -17,7 +17,7 @@ export const hero = {
   titleEmphasis: "moves your business forward",
   lead: "Stackholic is a web & mobile app development company. We design, build and scale secure, reliable software — from custom platforms and mobile apps to cloud, DevOps and AI — for businesses across more than 15 industries.",
   primaryCta: { label: "Request a Consultation", href: "/contact" },
-  secondaryCta: { label: "View our services", href: "/#services" },
+  secondaryCta: { label: "View our services", href: "/services" },
   trustedBy: "Trusted by 60+ businesses",
 };
 

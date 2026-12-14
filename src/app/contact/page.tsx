@@ -1,5 +1,5 @@
 import { buildMetadata } from "@/lib/seo";
-import { breadcrumbSchema, contactPageSchema } from "@/lib/structured-data";
+import { contactPageSchema } from "@/lib/structured-data";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/layout/page-banner";
 import { Reveal } from "@/components/motion/reveal";
@@ -28,14 +28,8 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={contactPageSchema()} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Contact", path: "/contact" },
-        ])}
-      />
       <PageBanner
-        crumb="Contact"
+        crumbs={[{ name: "Contact", href: "/contact" }]}
         titleLead="Let's build something"
         titleEmphasis="great together"
         description="Whether you have a detailed brief or just an idea, we'd love to hear about it. Send us a message and we'll respond within one business day."

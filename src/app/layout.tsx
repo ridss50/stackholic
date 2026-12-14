@@ -7,6 +7,7 @@ import { Topbar } from "@/components/layout/topbar";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics";
+import { AnalyticsEvents } from "@/components/analytics/analytics-events";
 import { siteUrl } from "@/lib/seo";
 import site from "@/content/site.json";
 
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <SiteFooter />
         </MotionProvider>
+        {GA_MEASUREMENT_ID ? <AnalyticsEvents /> : null}
       </body>
       {GA_MEASUREMENT_ID ? <GoogleAnalytics gaId={GA_MEASUREMENT_ID} /> : null}
     </html>

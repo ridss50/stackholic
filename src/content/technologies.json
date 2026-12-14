@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Frontend",
+    "description": "Fast, accessible interfaces and component systems.",
+    "items": ["React", "Next.js", "Vue.js", "Nuxt", "Angular", "TypeScript", "Tailwind CSS", "Redux"]
+  },
+  {
+    "category": "Backend",
+    "description": "Reliable APIs, background jobs and multi-tenant SaaS back ends.",
+    "items": ["Node.js", "NestJS", "Express", "Laravel", "PHP", "Python", "FastAPI", "GraphQL"]
+  },
+  {
+    "category": "Mobile",
+    "description": "Cross-platform iOS and Android apps.",
+    "items": ["Flutter", "Dart", "React Native", "Expo", "Firebase"]
+  },
+  {
+    "category": "Cloud & DevOps",
+    "description": "Secure, automated infrastructure and delivery.",
+    "items": ["AWS", "Azure", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "GitLab CI"]
+  },
+  {
+    "category": "Data & AI",
+    "description": "Databases, search and AI features in production.",
+    "items": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "PyTorch", "LangChain", "Vector databases"]
+  },
+  {
+    "category": "QA & Monitoring",
+    "description": "Testing and observability that catch problems early.",
+    "items": ["Playwright", "Cypress", "Selenium", "Appium", "Postman", "Sentry", "Grafana"]
+  }
+]

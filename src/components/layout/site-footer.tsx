@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import site from "@/content/site.json";
-import { footerNav } from "@/content/navigation";
+import { footerNav, legalNav } from "@/content/navigation";
 import { ClutchIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/icons/social-icons";
 
 const socialLinks = [
@@ -16,7 +16,7 @@ export function SiteFooter() {
   return (
     <footer data-print-hide className="bg-navy-deep pt-[76px] pb-7 text-on-navy-2">
       <div className="site-container">
-        <div className="mb-[52px] grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr] lg:gap-11">
+        <div className="mb-[52px] grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.1fr_0.9fr_1.3fr] lg:gap-10">
           <div>
             <Image
               src="/images/logo-white.svg"
@@ -27,6 +27,16 @@ export function SiteFooter() {
               className="mb-5 h-auto w-[180px]"
             />
             <p className="max-w-[300px] text-sm leading-relaxed text-[#8794b2]">{site.footerBlurb}</p>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {site.footerBadges.map((badge) => (
+                <li
+                  key={badge}
+                  className="rounded border border-white/10 px-2.5 py-1 text-[11px] tracking-wide text-[#a6b3ce]"
+                >
+                  {badge}
+                </li>
+              ))}
+            </ul>
             <ul className="mt-6 flex gap-2">
               {socialLinks.map(({ label, href, Icon }) => (
                 <li key={label}>
@@ -82,17 +92,16 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-[26px] text-[12.5px] text-[#6f7c9a] sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-[26px] text-[12.5px] text-[#93a0bd] sm:flex-row sm:items-center">
           <span>
             © {site.copyrightYear} {site.legalName}. All rights reserved.
           </span>
-          <ul className="flex flex-wrap items-center gap-4">
-            {site.footerBadges.map((badge) => (
-              <li
-                key={badge}
-                className="rounded border border-white/10 px-2.5 py-1 text-[11px] tracking-wide text-[#a6b3ce]"
-              >
-                {badge}
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {legalNav.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-[#a6b3ce] transition-colors hover:text-white">
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>

@@ -18,7 +18,8 @@
   --color-ink: #0b1426;
   --color-body: #3c4a66;
   --color-body-2: #4a5a78;
-  --color-subtle: #6b7894;
+  /* Slightly darker than the original #6b7894 to meet WCAG AA on the soft grey background. */
+  --color-subtle: #5b6883;
   --color-line: #e3e8f0;
   --color-line-2: #eef1f6;
   --color-soft: #f6f8fb;
@@ -90,7 +91,7 @@
   --secondary: #f6f8fb;
   --secondary-foreground: #0a1b3d;
   --muted: #f6f8fb;
-  --muted-foreground: #6b7894;
+  --muted-foreground: #5b6883;
   --accent: #e8f1fe;
   --accent-foreground: #0a4fd0;
   --destructive: #d92d20;

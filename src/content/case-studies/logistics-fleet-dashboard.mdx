@@ -1,0 +1,22 @@
+## The challenge
+
+A regional logistics operator tracked vehicles, drivers and deliveries across several disconnected tools. Dispatchers couldn't see the whole fleet in one place, and customers phoned in to ask where their deliveries were.
+
+## Our approach
+
+We consolidated the operator's data sources behind a single API and designed a dispatcher dashboard around the decisions dispatchers make every few minutes. We moved the infrastructure to AWS with automated deployments so new features could ship safely.
+
+- Real-time vehicle and delivery status streamed to the dashboard.
+- A lightweight tracking page let customers check delivery status themselves.
+- CI/CD pipelines and monitoring were set up before the first production release.
+
+## What we delivered
+
+- A React dispatcher dashboard with live fleet and delivery views
+- A customer-facing delivery tracking page
+- Integrations with the existing GPS and order systems
+- AWS infrastructure defined in Terraform, with CI/CD and alerting
+
+## Outcome
+
+Dispatchers work from one live view of the fleet, and customers check delivery status online instead of calling.

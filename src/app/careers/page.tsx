@@ -1,6 +1,4 @@
 import { buildMetadata } from "@/lib/seo";
-import { breadcrumbSchema } from "@/lib/structured-data";
-import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/layout/page-banner";
 import { Reveal } from "@/components/motion/reveal";
 import { CareersForm } from "@/components/forms/careers-form";
@@ -27,14 +25,8 @@ export const metadata = buildMetadata({
 export default function CareersPage() {
   return (
     <>
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Careers", path: "/careers" },
-        ])}
-      />
       <PageBanner
-        crumb="Careers"
+        crumbs={[{ name: "Careers", href: "/careers" }]}
         titleLead="Build the"
         titleEmphasis="next chapter"
         titleTail=" of your career."
