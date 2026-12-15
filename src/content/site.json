@@ -37,6 +37,5 @@
     "linkedin": "https://www.linkedin.com/company/stackholic-infotech/",
     "whatsapp": "https://api.whatsapp.com/send/?phone=%2B916359163165",
     "clutch": "https://clutch.co/profile/stackholic-infotech"
-  },
-  "footerBadges": ["B2B SaaS Development", "Web & Mobile Apps", "Cloud & DevOps", "AI / ML"]
+  }
 }

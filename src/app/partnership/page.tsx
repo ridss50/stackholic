@@ -5,7 +5,6 @@ import { PageBanner } from "@/components/layout/page-banner";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaButtons } from "@/components/shared/cta-buttons";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { CtaBand } from "@/components/sections/cta-band";
 import { commitments } from "@/content/home";
 import { partnerships } from "@/content/partnerships";
 
@@ -72,7 +71,6 @@ export default function PartnershipPage() {
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

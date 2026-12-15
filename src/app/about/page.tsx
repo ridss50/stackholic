@@ -9,7 +9,6 @@ import { CtaButtons } from "@/components/shared/cta-buttons";
 import { SectionHeading, SectionTag } from "@/components/shared/section-heading";
 import { Commitments } from "@/components/sections/commitments";
 import { Process } from "@/components/sections/process";
-import { CtaBand } from "@/components/sections/cta-band";
 import { ContactInfoCards } from "@/components/forms/contact-info-cards";
 import { stats, whyPoints } from "@/content/home";
 import { services } from "@/content/services";
@@ -114,7 +113,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

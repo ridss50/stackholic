@@ -8,8 +8,11 @@ import { PageBanner } from "@/components/layout/page-banner";
 import { Reveal } from "@/components/motion/reveal";
 import { CtaButtons } from "@/components/shared/cta-buttons";
 import { SectionHeading, SectionTag } from "@/components/shared/section-heading";
-import { CtaBand } from "@/components/sections/cta-band";
 import { getPartnership, partnerships } from "@/content/partnerships";
+
+// Every known slug is prerendered, so a loading placeholder would only add a flash.
+// Opt out of instant-navigation validation instead.
+export const instant = false;
 
 export function generateStaticParams() {
   return partnerships.map((partnership) => ({ slug: partnership.slug }));
@@ -120,7 +123,6 @@ export default async function PartnershipDetailPage({ params }: PageProps<"/part
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

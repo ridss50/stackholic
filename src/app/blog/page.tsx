@@ -2,7 +2,6 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBanner } from "@/components/layout/page-banner";
 import { Reveal } from "@/components/motion/reveal";
 import { PostCard } from "@/components/shared/post-card";
-import { CtaBand } from "@/components/sections/cta-band";
 import { blogPosts } from "@/content/blog";
 
 export const metadata = buildMetadata({
@@ -41,7 +40,6 @@ export default function BlogPage() {
           </div>
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

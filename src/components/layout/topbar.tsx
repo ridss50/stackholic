@@ -4,7 +4,7 @@ import site from "@/content/site.json";
 
 export function Topbar() {
   return (
-    <div data-print-hide className="hidden border-b border-white/5 bg-navy text-[12.5px] text-[#a6b3ce] md:block">
+    <div data-print-hide className="hidden border-b border-white/10 bg-navy-deep text-[12.5px] text-[#a6b3ce] md:block">
       <div className="site-container flex min-h-[38px] flex-wrap items-center justify-between gap-6">
         <div className="flex flex-wrap items-center gap-[22px]">
           <a href={`tel:${site.phone.tel}`} className="inline-flex items-center gap-[7px] hover:text-white">

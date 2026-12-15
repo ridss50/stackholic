@@ -293,13 +293,3 @@ export const services: Service[] = [
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
 }
-
-/** The six capabilities summarised in the hero "What we deliver" panel. */
-export const deliverables = [
-  { title: "Custom Software", detail: "Platforms & systems", image: "/images/custom-software.svg" },
-  { title: "Web Apps", detail: "React · Vue · Laravel", image: "/images/Web-Application.svg" },
-  { title: "Mobile Apps", detail: "iOS · Android · Flutter", image: "/images/Mobile-App.svg" },
-  { title: "Cloud & DevOps", detail: "AWS · Azure · CI/CD", image: "/images/Cloud.svg" },
-  { title: "AI / ML", detail: "Models & automation", image: "/images/AIML.svg" },
-  { title: "QA & Support", detail: "Testing & maintenance", image: "/images/QA-and-Testing.svg" },
-] as const;

@@ -18,7 +18,7 @@ import { hireGroups } from "@/content/hire";
 import site from "@/content/site.json";
 
 const triggerClass =
-  "h-10 bg-transparent px-3 text-[14.5px] font-medium text-navy hover:bg-transparent hover:text-brand focus:bg-transparent data-open:bg-transparent data-open:text-brand data-open:hover:bg-transparent data-open:focus:bg-transparent";
+  "h-10 bg-transparent px-3 text-[14.5px] font-medium text-white/80 hover:bg-white/10 hover:text-white focus:bg-white/10 data-open:bg-white/10 data-open:text-white data-open:hover:bg-white/10 data-open:focus:bg-white/10";
 
 // `md:` prefix is required to beat the base component's `md:w-auto`.
 const panelClass = "grid gap-0 p-0 md:w-[min(1080px,calc(100vw-48px))] lg:grid-cols-[1fr_300px]";
@@ -26,7 +26,7 @@ const panelClass = "grid gap-0 p-0 md:w-[min(1080px,calc(100vw-48px))] lg:grid-c
 function MenuLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
   return (
     <NavigationMenuLink asChild>
-      <Link href={href} className={cn("items-start gap-3 rounded-lg p-3 hover:bg-soft focus:bg-soft", className)}>
+      <Link href={href} className={cn("items-start gap-3 rounded-lg p-3 hover:bg-white/10 focus:bg-white/10", className)}>
         {children}
       </Link>
     </NavigationMenuLink>
@@ -40,7 +40,7 @@ function SidePanel({ title, body, primary, secondary }: {
   secondary: { label: string; href: string };
 }) {
   return (
-    <div className="relative flex flex-col justify-between overflow-hidden rounded-r-lg bg-navy p-7 text-white">
+    <div className="relative flex flex-col justify-between overflow-hidden rounded-r-lg border-l border-white/10 bg-navy-2 p-7 text-white">
       <div
         aria-hidden="true"
         className="bg-blueprint-light pointer-events-none absolute inset-0 [mask-image:radial-gradient(300px_260px_at_100%_100%,#000_20%,transparent_75%)]"
@@ -70,7 +70,9 @@ function SidePanel({ title, body, primary, secondary }: {
 
 export function MegaMenu() {
   return (
-    <NavigationMenu className="static hidden lg:flex" aria-label="Primary">
+    <NavigationMenu
+      className="static hidden lg:flex **:data-[slot=navigation-menu-viewport]:bg-navy **:data-[slot=navigation-menu-viewport]:text-white **:data-[slot=navigation-menu-viewport]:shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] **:data-[slot=navigation-menu-viewport]:ring-white/15"
+      aria-label="Primary">
       <NavigationMenuList className="gap-1">
         <NavigationMenuItem>
           <NavigationMenuTrigger className={triggerClass}>Services</NavigationMenuTrigger>
@@ -79,12 +81,12 @@ export function MegaMenu() {
               {serviceMenu.map((item) => (
                 <li key={item.href}>
                   <MenuLink href={item.href}>
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-soft">
-                      <Image src={item.image} alt="" width={18} height={18} unoptimized className="size-[18px]" />
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/10">
+                      <Image src={item.image} alt="" width={18} height={18} unoptimized className="size-[18px] object-contain brightness-0 invert" />
                     </span>
                     <span className="flex flex-col gap-0.5">
-                      <span className="text-[13.5px] leading-snug font-semibold text-navy">{item.label}</span>
-                      <span className="text-xs leading-snug text-subtle">{item.description}</span>
+                      <span className="text-[13.5px] leading-snug font-semibold text-white">{item.label}</span>
+                      <span className="text-xs leading-snug text-on-navy">{item.description}</span>
                     </span>
                   </MenuLink>
                 </li>
@@ -105,15 +107,15 @@ export function MegaMenu() {
             <div className="grid grid-cols-4 gap-4 p-5">
               {hireGroups.map((group) => (
                 <div key={group}>
-                  <p className="mb-2 px-3 text-[11px] font-semibold tracking-[0.16em] text-brand uppercase">{group}</p>
+                  <p className="mb-2 px-3 text-[11px] font-semibold tracking-[0.16em] text-brand-light uppercase">{group}</p>
                   <ul className="flex flex-col gap-0.5">
                     {hireMenu
                       .filter((item) => item.group === group)
                       .map((item) => (
                         <li key={item.href}>
                           <MenuLink href={item.href} className="flex-col gap-0.5 p-2.5 px-3">
-                            <span className="text-[13.5px] leading-snug font-semibold text-navy">{item.label}</span>
-                            <span className="text-xs leading-snug text-subtle">{item.description}</span>
+                            <span className="text-[13.5px] leading-snug font-semibold text-white">{item.label}</span>
+                            <span className="text-xs leading-snug text-on-navy">{item.description}</span>
                           </MenuLink>
                         </li>
                       ))}
@@ -137,26 +139,26 @@ export function MegaMenu() {
               {companyMenu.map(({ icon: Icon, ...item }) => (
                 <li key={item.href}>
                   <MenuLink href={item.href}>
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/10 text-brand-light">
                       <Icon className="size-[18px]" aria-hidden="true" />
                     </span>
                     <span className="flex flex-col gap-0.5">
-                      <span className="text-[13.5px] leading-snug font-semibold text-navy">{item.label}</span>
-                      <span className="text-xs leading-snug text-subtle">{item.description}</span>
+                      <span className="text-[13.5px] leading-snug font-semibold text-white">{item.label}</span>
+                      <span className="text-xs leading-snug text-on-navy">{item.description}</span>
                     </span>
                   </MenuLink>
                 </li>
               ))}
             </ul>
-            <div className="flex flex-col justify-center gap-3 rounded-r-lg border-l border-line bg-soft p-6">
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-subtle uppercase">Talk to us</p>
-              <a href={`tel:${site.phone.tel}`} className="flex items-center gap-2.5 text-sm font-medium text-navy hover:text-brand">
-                <Phone className="size-4 text-brand" aria-hidden="true" /> {site.phone.display}
+            <div className="flex flex-col justify-center gap-3 rounded-r-lg border-l border-white/10 bg-navy-2 p-6">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-brand-light uppercase">Talk to us</p>
+              <a href={`tel:${site.phone.tel}`} className="flex items-center gap-2.5 text-sm font-medium text-white hover:text-brand-light">
+                <Phone className="size-4 text-brand-light" aria-hidden="true" /> {site.phone.display}
               </a>
-              <a href={`mailto:${site.email.info}`} className="flex items-center gap-2.5 text-sm font-medium text-navy hover:text-brand">
-                <Mail className="size-4 text-brand" aria-hidden="true" /> {site.email.info}
+              <a href={`mailto:${site.email.info}`} className="flex items-center gap-2.5 text-sm font-medium text-white hover:text-brand-light">
+                <Mail className="size-4 text-brand-light" aria-hidden="true" /> {site.email.info}
               </a>
-              <p className="text-xs leading-relaxed text-subtle">
+              <p className="text-xs leading-relaxed text-on-navy">
                 {site.hours.days}, {site.hours.time}
               </p>
             </div>
@@ -165,7 +167,7 @@ export function MegaMenu() {
 
         <NavigationMenuItem>
           <NavigationMenuLink asChild>
-            <Link href="/contact" className={cn(triggerClass, "inline-flex items-center hover:bg-transparent focus:bg-transparent")}>
+            <Link href="/contact" className={cn(triggerClass, "inline-flex items-center")}>
               Contact
             </Link>
           </NavigationMenuLink>

@@ -35,6 +35,14 @@
   --shadow-cta: 0 12px 24px -12px rgba(0, 108, 240, 0.6);
 
   --animate-orb-float: orb-float 9s ease-in-out infinite;
+  --animate-logo-flow: logo-flow 18s linear infinite;
+
+  /* One lap of the outline: dash + gap = pathLength, so the loop is seamless. */
+  @keyframes logo-flow {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
 
   @keyframes orb-float {
     0%,
@@ -115,7 +123,7 @@
   padding-block: clamp(56px, 8vw, 108px);
 }
 
-/* Hairline blueprint grid used behind the hero, banners and CTA */
+/* Hairline blueprint grid used behind page banners */
 @utility bg-blueprint {
   background-image:
     linear-gradient(rgba(10, 27, 61, 0.04) 1px, transparent 1px),
@@ -138,16 +146,6 @@
     0 30px 60px -24px rgba(30, 84, 214, 0.35),
     inset -8px -12px 26px rgba(120, 150, 220, 0.4),
     inset 8px 10px 22px rgba(255, 255, 255, 0.7);
-}
-
-@utility orb-soft {
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle at 32% 26%,
-    rgba(150, 185, 255, 0.9),
-    rgba(30, 90, 220, 0.5) 55%,
-    rgba(8, 24, 60, 0.12) 100%
-  );
 }
 
 @layer base {

@@ -3,7 +3,6 @@ import { PageBanner } from "@/components/layout/page-banner";
 import { CtaButtons } from "@/components/shared/cta-buttons";
 import { toSummary } from "@/components/shared/case-study-card";
 import { PortfolioGrid } from "@/components/sections/portfolio-grid";
-import { CtaBand } from "@/components/sections/cta-band";
 import { caseStudies } from "@/content/case-studies";
 
 export const metadata = buildMetadata({
@@ -28,7 +27,6 @@ export default function PortfolioPage() {
           <PortfolioGrid studies={caseStudies.map(toSummary)} />
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

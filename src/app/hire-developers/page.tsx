@@ -7,7 +7,6 @@ import { CtaButtons } from "@/components/shared/cta-buttons";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { FaqSection } from "@/components/shared/faq-section";
 import { EngagementModels, HiringSteps } from "@/components/sections/hiring";
-import { CtaBand } from "@/components/sections/cta-band";
 import { hireFaqs, hireGroups, hireRoleTitle, hireRoles } from "@/content/hire";
 
 export const metadata = buildMetadata({
@@ -66,7 +65,6 @@ export default function HireDevelopersPage() {
       </div>
       <HiringSteps />
       <FaqSection faqs={hireFaqs} title="Hiring FAQs" className="border-t border-line bg-soft" />
-      <CtaBand />
     </>
   );
 }

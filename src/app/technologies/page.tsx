@@ -4,7 +4,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { CtaButtons } from "@/components/shared/cta-buttons";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CtaBand } from "@/components/sections/cta-band";
 import technologies from "@/content/technologies.json";
 
 export const metadata = buildMetadata({
@@ -78,7 +77,6 @@ export default function TechnologiesPage() {
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

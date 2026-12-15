@@ -6,7 +6,6 @@ import { CtaButtons } from "@/components/shared/cta-buttons";
 import { LinkArrow } from "@/components/shared/link-arrow";
 import { SampleBadge } from "@/components/shared/sample-notice";
 import { TechChips } from "@/components/shared/tech-chips";
-import { CtaBand } from "@/components/sections/cta-band";
 import { caseStudies } from "@/content/case-studies";
 import { getService } from "@/content/services";
 
@@ -67,7 +66,6 @@ export default function CaseStudiesPage() {
           ))}
         </div>
       </section>
-      <CtaBand />
     </>
   );
 }

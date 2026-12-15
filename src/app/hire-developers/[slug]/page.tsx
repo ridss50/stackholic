@@ -12,9 +12,12 @@ import { TechChips } from "@/components/shared/tech-chips";
 import { LinkArrow } from "@/components/shared/link-arrow";
 import { FaqSection } from "@/components/shared/faq-section";
 import { EngagementModels, HiringSteps } from "@/components/sections/hiring";
-import { CtaBand } from "@/components/sections/cta-band";
 import { getHireRole, hireFaqs, hireRoleTitle, hireRoles } from "@/content/hire";
 import { services } from "@/content/services";
+
+// Every known slug is prerendered, so a loading placeholder would only add a flash.
+// Opt out of instant-navigation validation instead.
+export const instant = false;
 
 export function generateStaticParams() {
   return hireRoles.map((role) => ({ slug: role.slug }));
@@ -126,7 +129,6 @@ export default async function HireRolePage({ params }: PageProps<"/hire-develope
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

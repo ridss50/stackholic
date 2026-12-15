@@ -8,8 +8,7 @@ import { WhyUs } from "@/components/sections/why-us";
 import { Process } from "@/components/sections/process";
 import { Industries } from "@/components/sections/industries";
 import { Testimonials } from "@/components/sections/testimonials";
-import { CtaBand } from "@/components/sections/cta-band";
-import { TechMarquee } from "@/components/sections/tech-marquee";
+import { TechStack } from "@/components/sections/tech-stack";
 import { FaqSection } from "@/components/shared/faq-section";
 import faqs from "@/content/faqs.json";
 
@@ -46,9 +45,9 @@ export default function HomePage() {
       <JsonLd data={organizationSchema()} />
       <JsonLd data={websiteSchema()} />
       <Hero />
-      <Commitments />
-      <TechMarquee />
+      <Commitments overlap />
       <Services />
+      <TechStack />
       <WhyUs />
       <Process />
       <Industries />
@@ -57,7 +56,6 @@ export default function HomePage() {
         faqs={faqs}
         description="Quick answers about working with Stackholic. Can't find what you need? Get in touch."
       />
-      <CtaBand />
     </>
   );
 }

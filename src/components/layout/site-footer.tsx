@@ -12,32 +12,25 @@ const socialLinks = [
   { label: "Clutch", href: site.social.clutch, Icon: ClutchIcon },
 ];
 
+const headingClass = "mb-5 font-heading text-base font-semibold text-white";
+const contactIconClass = "mt-[3px] size-4 shrink-0 text-brand-light";
+
 export function SiteFooter() {
   return (
-    <footer data-print-hide className="bg-navy-deep pt-[76px] pb-7 text-on-navy-2">
+    <footer data-print-hide className="bg-navy-deep text-sm text-on-navy">
       <div className="site-container">
-        <div className="mb-[52px] grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.1fr_0.9fr_1.3fr] lg:gap-10">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-11 py-14 sm:grid-cols-3 lg:grid-cols-[1.55fr_1fr_1.15fr_0.8fr_1.45fr] lg:gap-x-10 lg:py-20">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Image
               src="/images/logo-white.svg"
               alt="Stackholic Infotech"
               width={816}
               height={125}
               unoptimized
-              className="mb-5 h-auto w-[180px]"
+              className="h-auto w-[170px]"
             />
-            <p className="max-w-[300px] text-sm leading-relaxed text-[#8794b2]">{site.footerBlurb}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {site.footerBadges.map((badge) => (
-                <li
-                  key={badge}
-                  className="rounded border border-white/10 px-2.5 py-1 text-[11px] tracking-wide text-[#a6b3ce]"
-                >
-                  {badge}
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-6 flex gap-2">
+            <p className="mt-5 max-w-[380px] leading-relaxed lg:max-w-[260px]">{site.footerBlurb}</p>
+            <ul className="mt-6 flex gap-2.5">
               {socialLinks.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <a
@@ -45,7 +38,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-on-navy-2 transition hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-white"
+                    className="grid size-10 place-items-center rounded-lg bg-white/8 text-white transition-colors hover:bg-brand"
                   >
                     <Icon className="size-[18px]" />
                   </a>
@@ -55,51 +48,51 @@ export function SiteFooter() {
           </div>
 
           {footerNav.map((column) => (
-            <div key={column.heading}>
-              <p className="mb-5 text-[13px] font-semibold tracking-widest text-white uppercase">{column.heading}</p>
+            <nav key={column.heading} aria-label={column.heading}>
+              <p className={headingClass}>{column.heading}</p>
               <ul className="flex flex-col gap-3">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-[13.5px] transition-colors hover:text-white">
+                    <Link href={link.href} className="transition-colors hover:text-white">
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
 
-          <div>
-            <p className="mb-5 text-[13px] font-semibold tracking-widest text-white uppercase">Get in touch</p>
-            <ul className="flex flex-col gap-3.5 text-[13.5px]">
-              <li className="flex gap-2.5">
-                <MapPin className="mt-[3px] size-4 shrink-0 text-brand-light" aria-hidden="true" />
-                <address className="not-italic">{site.address.full}</address>
-              </li>
-              <li className="flex gap-2.5">
-                <Phone className="mt-[3px] size-4 shrink-0 text-brand-light" aria-hidden="true" />
-                <a href={`tel:${site.phone.tel}`} className="hover:text-white">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+            <p className={headingClass}>Contact</p>
+            <ul className="flex flex-col gap-4">
+              <li className="flex gap-3">
+                <Phone className={contactIconClass} aria-hidden="true" />
+                <a href={`tel:${site.phone.tel}`} className="transition-colors hover:text-white">
                   {site.phone.display}
                 </a>
               </li>
-              <li className="flex gap-2.5">
-                <Mail className="mt-[3px] size-4 shrink-0 text-brand-light" aria-hidden="true" />
-                <a href={`mailto:${site.email.info}`} className="break-all hover:text-white">
+              <li className="flex gap-3">
+                <Mail className={contactIconClass} aria-hidden="true" />
+                <a href={`mailto:${site.email.info}`} className="transition-colors hover:text-white">
                   {site.email.info}
                 </a>
+              </li>
+              <li className="flex gap-3">
+                <MapPin className={contactIconClass} aria-hidden="true" />
+                <address className="leading-relaxed not-italic">{site.address.full}</address>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-[26px] text-[12.5px] text-[#93a0bd] sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-[13px] sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {site.copyrightYear} {site.legalName}. All rights reserved.
           </span>
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalNav.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-[#a6b3ce] transition-colors hover:text-white">
+                <Link href={link.href} className="transition-colors hover:text-white">
                   {link.label}
                 </Link>
               </li>

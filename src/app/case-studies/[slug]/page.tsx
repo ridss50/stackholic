@@ -6,9 +6,12 @@ import { PageBanner } from "@/components/layout/page-banner";
 import { CtaButtons } from "@/components/shared/cta-buttons";
 import { SampleNotice } from "@/components/shared/sample-notice";
 import { TechChips } from "@/components/shared/tech-chips";
-import { CtaBand } from "@/components/sections/cta-band";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { getService } from "@/content/services";
+
+// Every known slug is prerendered, so a loading placeholder would only add a flash.
+// Opt out of instant-navigation validation instead.
+export const instant = false;
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -123,7 +126,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }

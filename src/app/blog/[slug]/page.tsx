@@ -6,8 +6,11 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { PageBanner } from "@/components/layout/page-banner";
 import { SampleNotice } from "@/components/shared/sample-notice";
 import { PostCard } from "@/components/shared/post-card";
-import { CtaBand } from "@/components/sections/cta-band";
 import { blogPosts, getBlogPost } from "@/content/blog";
+
+// Every known slug is prerendered, so a loading placeholder would only add a flash.
+// Opt out of instant-navigation validation instead.
+export const instant = false;
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -83,7 +86,6 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         </section>
       ) : null}
 
-      <CtaBand />
     </>
   );
 }

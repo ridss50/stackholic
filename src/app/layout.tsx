@@ -60,14 +60,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${jakarta.variable}`}>
       <head>
         {/* Without JS, scroll-reveal content would stay at opacity 0; show it instead. */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}[data-site-header]{background:#06112a!important}`}</style>
         </noscript>
       </head>
-      <body>
+      {/* Extensions such as Grammarly add attributes to <body> before React loads. This ignores
+          mismatches on this element only; everything inside is still checked. */}
+      <body suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only z-[60] rounded-md bg-navy px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

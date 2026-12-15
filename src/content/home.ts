@@ -18,7 +18,6 @@ export const hero = {
   lead: "Stackholic is a web & mobile app development company. We design, build and scale secure, reliable software — from custom platforms and mobile apps to cloud, DevOps and AI — for businesses across more than 15 industries.",
   primaryCta: { label: "Request a Consultation", href: "/contact" },
   secondaryCta: { label: "View our services", href: "/services" },
-  trustedBy: "Trusted by 60+ businesses",
 };
 
 export type Stat = { value: number; suffix: string; label: string };
@@ -73,11 +72,8 @@ export const processSteps = [
   { title: "Support", description: "Ongoing monitoring, improvements and new features as your product grows." },
 ];
 
-export const cta = {
-  tag: "Start a project",
-  title: "Let's build the SaaS your customers will love.",
-  body: "Tell us about your SaaS or software project. We'll help you scope, plan and ship it — with a free, no-obligation 30-minute strategy call.",
-  points: ["Free 30-min strategy call", "NDA-protected from day one", "Response within one business day"],
-  asideTitle: "Talk to our SaaS team",
-  asideBody: "We're here to help you scope and ship your next product.",
+/** Contact card shown beside the FAQs. */
+export const contactCard = {
+  title: "Talk to our SaaS team",
+  body: "We're here to help you scope and ship your next product.",
 };

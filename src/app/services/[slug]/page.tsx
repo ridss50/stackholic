@@ -13,10 +13,13 @@ import { LinkArrow } from "@/components/shared/link-arrow";
 import { CaseStudyCard } from "@/components/shared/case-study-card";
 import { FaqSection } from "@/components/shared/faq-section";
 import { Process } from "@/components/sections/process";
-import { CtaBand } from "@/components/sections/cta-band";
 import { getService, services } from "@/content/services";
 import { getHireRole, hireRoleTitle } from "@/content/hire";
 import { caseStudies } from "@/content/case-studies";
+
+// Every known slug is prerendered, so a loading placeholder would only add a flash.
+// Opt out of instant-navigation validation instead.
+export const instant = false;
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -181,7 +184,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
-      <CtaBand />
     </>
   );
 }
